@@ -1,0 +1,22 @@
+# kafka-topics-monitor
+# Python 3.10 ou mais novo (o código usa "str | None" em parâmetros do FastAPI).
+# Faixas de versão compatíveis com o código. Para fixar as versões exatas do servidor:
+#   pip freeze | grep -iE 'fastapi|uvicorn|pydantic|confluent|prometheus'
+
+# API web
+fastapi>=0.100,<1.0          # lifespan e suporte ao pydantic 2
+uvicorn[standard]>=0.23      # servidor ASGI (app.main:app)
+
+# Configuração
+pydantic>=2.0,<3.0           # field_validator
+pydantic-settings>=2.0,<3.0  # BaseSettings, SettingsConfigDict
+
+# Kafka
+# Com SASL/GSSAPI (Kerberos), o librdkafka precisa ter suporte a SASL.
+# Se o servidor já tem uma versão que funciona com Kerberos, mantenha-a.
+confluent-kafka>=2.0
+
+# Métricas /metrics
+prometheus-client>=0.17
+
+# Não incluído: dependências de topic_alerts.py, que existe só no servidor.
